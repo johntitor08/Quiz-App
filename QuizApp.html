@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript OOP Quiz Uygulaması</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(to right, #3498db, #2c3e50);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .start-screen,
+        .quiz-screen,
+        .result-screen {
+            text-align: center;
+        }
+
+        .start-screen h2,
+        .quiz-screen h2,
+        .result-screen h2 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .btn {
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(to right, #e74c3c, #c0392b);
+        }
+
+        .btn-success {
+            background: linear-gradient(to right, #2ecc71, #27ae60);
+        }
+
+        .question-container {
+            margin-bottom: 25px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            padding: 15px;
+            background-color: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+        .option:hover {
+            background-color: #f1f8ff;
+            border-color: #3498db;
+        }
+
+        .option.selected {
+            background-color: #3498db;
+            color: white;
+            border-color: #2980b9;
+        }
+
+        .option.correct {
+            background-color: #2ecc71;
+            color: white;
+            border-color: #27ae60;
+        }
+
+        .option.incorrect {
+            background-color: #e74c3c;
+            color: white;
+            border-color: #c0392b;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+
+        .progress-container {
+            margin: 20px 0;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            height: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, #3498db, #2c3e50);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .timer {
+            font-size: 1.1rem;
+            margin: 15px 0;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .result-screen h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #3498db;
+            margin: 20px 0;
+        }
+
+        .result-details {
+            margin: 20px 0;
+            text-align: left;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .result-item {
+            margin: 10px 0;
+            padding: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .correct-answer {
+            color: #2ecc71;
+            font-weight: bold;
+        }
+
+        .wrong-answer {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 10px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .question-text {
+                font-size: 1.1rem;
+            }
+
+            .navigation {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .btn {
+                width: 100%;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>JavaScript OOP Quiz Uygulaması</h1>
+            <p>Nesne Yönelimli Programlama bilginizi test edin</p>
+        </div>
+
+        <div class="content">
+            <!-- Başlangıç Ekranı -->
+            <div id="start-screen" class="start-screen">
+                <h2>JavaScript OOP Quiz'e Hoş Geldiniz!</h2>
+                <p>Bu quiz, JavaScript'te Nesne Yönelimli Programlama (OOP) konusundaki bilginizi test edecektir.</p>
+                <p>Toplam 5 soru bulunmaktadır. Her soru için 30 saniye süreniz var.</p>
+                <button id="start-btn" class="btn">Quiz'i Başlat</button>
+            </div>
+
+            <!-- Quiz Ekranı -->
+            <div id="quiz-screen" class="quiz-screen hidden">
+                <div class="progress-container">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+
+                <div class="timer">
+                    Kalan Süre: <span id="time">30</span> saniye
+                </div>
+
+                <div class="question-container">
+                    <h2 id="question-number" class="question-number">Soru 1/5</h2>
+                    <div id="question-text" class="question-text"></div>
+
+                    <div id="options-container" class="options-container">
+                        <!-- Seçenekler burada dinamik olarak eklenecek -->
+                    </div>
+                </div>
+
+                <div class="navigation">
+                    <button id="prev-btn" class="btn" disabled>Önceki</button>
+                    <button id="next-btn" class="btn">Sonraki</button>
+                    <button id="submit-btn" class="btn btn-success hidden">Quiz'i Bitir</button>
+                </div>
+            </div>
+
+            <!-- Sonuç Ekranı -->
+            <div id="result-screen" class="result-screen hidden">
+                <h2>Quiz Tamamlandı!</h2>
+                <div id="score" class="score">0/5</div>
+                <p id="result-message"></p>
+
+                <div id="result-details" class="result-details">
+                    <!-- Sonuç detayları burada gösterilecek -->
+                </div>
+
+                <button id="restart-btn" class="btn">Tekrar Dene</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // OOP yaklaşımı ile Quiz uygulaması
+
+        // Question sınıfı - soruları temsil eder
+        class Question {
+            constructor(text, options, correctAnswer) {
+                this.text = text;
+                this.options = options;
+                this.correctAnswer = correctAnswer;
+                this.userAnswer = null;
+                this.isAnswered = false;
+            }
+
+            // Kullanıcının cevabını kontrol eder
+            checkAnswer() {
+                if (this.userAnswer === null) return false;
+                return this.userAnswer === this.correctAnswer;
+            }
+        }
+
+        // Quiz sınıfı
+        class Quiz {
+            constructor(questions, timePerQuestion = 30) {
+                this.questions = questions;
+                this.currentQuestionIndex = 0;
+                this.score = 0;
+                this.timePerQuestion = timePerQuestion;
+                this.timeLeft = timePerQuestion;
+                this.timer = null;
+                this.isQuizFinished = false;
+            }
+
+            // Mevcut soruyu döndürür
+            getCurrentQuestion() {
+                return this.questions[this.currentQuestionIndex];
+            }
+
+            // Bir sonraki soruya geçer
+            nextQuestion() {
+                if (this.currentQuestionIndex < this.questions.length - 1) {
+                    // Mevcut sorunun puanını kontrol et
+                    this.checkCurrentQuestion();
+
+                    this.currentQuestionIndex++;
+                    this.resetTimer();
+                    return true;
+                }
+                return false;
+            }
+
+            // Önceki soruya döner
+            previousQuestion() {
+                if (this.currentQuestionIndex > 0) {
+                    this.currentQuestionIndex--;
+                    this.resetTimer();
+                    return true;
+                }
+                return false;
+            }
+
+            // Kullanıcının cevabını kaydeder
+            selectAnswer(answer) {
+                const currentQuestion = this.getCurrentQuestion();
+                currentQuestion.userAnswer = answer;
+            }
+
+            // Mevcut sorunun cevabını kontrol eder ve puanı günceller
+            checkCurrentQuestion() {
+                const currentQuestion = this.getCurrentQuestion();
+                if (!currentQuestion.isAnswered && currentQuestion.checkAnswer()) {
+                    this.score++;
+                    currentQuestion.isAnswered = true;
+                }
+            }
+
+            // Tüm soruların puanını hesaplar
+            calculateFinalScore() {
+                this.score = 0;
+                this.questions.forEach(question => {
+                    if (question.checkAnswer()) {
+                        this.score++;
+                    }
+                });
+            }
+
+            // Quiz'in bitip bitmediğini kontrol eder
+            isFinished() {
+                return this.currentQuestionIndex >= this.questions.length - 1;
+            }
+
+            // Timer'ı başlatır
+            startTimer(onTimeUpdate, onTimeUp) {
+                this.resetTimer(); // Önceki timer'ı temizler
+                this.timeLeft = this.timePerQuestion;
+
+                this.timer = setInterval(() => {
+                    this.timeLeft--;
+                    onTimeUpdate(this.timeLeft);
+
+                    if (this.timeLeft <= 0) {
+                        clearInterval(this.timer);
+                        onTimeUp();
+                    }
+                }, 1000);
+            }
+
+            // Timer'ı sıfırlar
+            resetTimer() {
+                if (this.timer) {
+                    clearInterval(this.timer);
+                    this.timer = null;
+                }
+                this.timeLeft = this.timePerQuestion;
+            }
+
+            // Timer'ı durdurur
+            stopTimer() {
+                if (this.timer) {
+                    clearInterval(this.timer);
+                    this.timer = null;
+                }
+            }
+
+            // İlerleme yüzdesini hesaplar
+            getProgress() {
+                return ((this.currentQuestionIndex + 1) / this.questions.length) * 100;
+            }
+        }
+
+        // UI sınıfı - kullanıcı arayüzünü yönetir
+        class QuizUI {
+            constructor() {
+                this.quiz = null;
+                this.startScreen = document.getElementById('start-screen');
+                this.quizScreen = document.getElementById('quiz-screen');
+                this.resultScreen = document.getElementById('result-screen');
+
+                this.startBtn = document.getElementById('start-btn');
+                this.prevBtn = document.getElementById('prev-btn');
+                this.nextBtn = document.getElementById('next-btn');
+                this.submitBtn = document.getElementById('submit-btn');
+                this.restartBtn = document.getElementById('restart-btn');
+
+                this.questionNumber = document.getElementById('question-number');
+                this.questionText = document.getElementById('question-text');
+                this.optionsContainer = document.getElementById('options-container');
+                this.progressBar = document.getElementById('progress-bar');
+                this.timeDisplay = document.getElementById('time');
+                this.scoreDisplay = document.getElementById('score');
+                this.resultMessage = document.getElementById('result-message');
+                this.resultDetails = document.getElementById('result-details');
+
+                this.setupEventListeners();
+            }
+
+            // Event listener'ları ayarlar
+            setupEventListeners() {
+                this.startBtn.addEventListener('click', () => this.startQuiz());
+                this.prevBtn.addEventListener('click', () => this.previousQuestion());
+                this.nextBtn.addEventListener('click', () => this.nextQuestion());
+                this.submitBtn.addEventListener('click', () => this.finishQuiz());
+                this.restartBtn.addEventListener('click', () => this.restartQuiz());
+            }
+
+            // Quiz'i başlatır
+            startQuiz() {
+                const questions = [
+                    new Question(
+                        "JavaScript'te bir sınıf (class) tanımlamak için hangi anahtar kelime kullanılır?",
+                        ["function", "class", "object", "prototype"],
+                        1
+                    ),
+                    new Question(
+                        "JavaScript'te bir sınıfın yapıcı (constructor) metodu hangi isimle tanımlanır?",
+                        ["init", "constructor", "create", "build"],
+                        1
+                    ),
+                    new Question(
+                        "Bir sınıftan nesne oluşturmak için hangi anahtar kelime kullanılır?",
+                        ["create", "new", "object", "make"],
+                        1
+                    ),
+                    new Question(
+                        "JavaScript'te kalıtım (inheritance) için hangi anahtar kelime kullanılır?",
+                        ["inherits", "extends", "super", "parent"],
+                        1
+                    ),
+                    new Question(
+                        "Bir sınıfın başka bir sınıftan türetilmiş olması durumunda, üst sınıfın yapıcısını çağırmak için hangi anahtar kelime kullanılır?",
+                        ["base", "parent", "super", "this"],
+                        2
+                    )
+                ];
+
+                this.quiz = new Quiz(questions);
+                this.showScreen(this.quizScreen);
+                this.displayQuestion();
+                this.startTimer();
+            }
+
+            // Soruyu ekranda gösterir
+            displayQuestion() {
+                const question = this.quiz.getCurrentQuestion();
+                this.questionNumber.textContent = `Soru ${this.quiz.currentQuestionIndex + 1}/${this.quiz.questions.length}`;
+                this.questionText.textContent = question.text;
+
+                // İlerleme çubuğunu güncelle
+                this.progressBar.style.width = `${this.quiz.getProgress()}%`;
+
+                // Seçenekleri oluştur
+                this.optionsContainer.innerHTML = '';
+                question.options.forEach((option, index) => {
+                    const optionElement = document.createElement('div');
+                    optionElement.className = 'option';
+                    if (index === question.userAnswer) {
+                        optionElement.classList.add('selected');
+                    }
+                    optionElement.textContent = option;
+                    optionElement.dataset.index = index;
+
+                    optionElement.addEventListener('click', () => {
+                        this.selectOption(optionElement, index);
+                    });
+
+                    this.optionsContainer.appendChild(optionElement);
+                });
+
+                // Navigasyon butonlarını güncelle
+                this.prevBtn.disabled = this.quiz.currentQuestionIndex === 0;
+
+                if (this.quiz.currentQuestionIndex === this.quiz.questions.length - 1) {
+                    this.nextBtn.classList.add('hidden');
+                    this.submitBtn.classList.remove('hidden');
+                } else {
+                    this.nextBtn.classList.remove('hidden');
+                    this.submitBtn.classList.add('hidden');
+                }
+            }
+
+            // Seçeneği seçer
+            selectOption(optionElement, index) {
+                // Önceki seçimi temizle
+                document.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+
+                // Yeni seçimi işaretle
+                optionElement.classList.add('selected');
+
+                // Cevabı kaydet
+                this.quiz.selectAnswer(index);
+            }
+
+            // Bir sonraki soruya geçer
+            nextQuestion() {
+                // Önce mevcut sorunun puanını kontrol et
+                this.quiz.checkCurrentQuestion();
+
+                if (this.quiz.nextQuestion()) {
+                    this.displayQuestion();
+                    this.startTimer();
+                }
+            }
+
+            // Önceki soruya döner
+            previousQuestion() {
+                if (this.quiz.previousQuestion()) {
+                    this.displayQuestion();
+                    this.startTimer();
+                }
+            }
+
+            // Timer'ı başlatır
+            startTimer() {
+                this.timeDisplay.textContent = this.quiz.timePerQuestion;
+                this.quiz.startTimer(
+                    (timeLeft) => {
+                        this.timeDisplay.textContent = timeLeft;
+                    },
+                    () => {
+                        // Zaman dolduğunda otomatik olarak sonraki soruya geç
+                        if (this.quiz.currentQuestionIndex < this.quiz.questions.length - 1) {
+                            this.nextQuestion();
+                        } else {
+                            this.finishQuiz();
+                        }
+                    }
+                );
+            }
+
+            // Quiz'i bitirir
+            finishQuiz() {
+                // Son sorunun puanını kontrol et
+                this.quiz.checkCurrentQuestion();
+
+                this.quiz.stopTimer();
+                this.quiz.isQuizFinished = true;
+                this.showResults();
+            }
+
+            // Sonuçları gösterir
+            showResults() {
+                this.showScreen(this.resultScreen);
+                this.scoreDisplay.textContent = `${this.quiz.score}/${this.quiz.questions.length}`;
+
+                // Sonuç mesajını belirle
+                const percentage = (this.quiz.score / this.quiz.questions.length) * 100;
+                let message = "";
+
+                if (percentage >= 80) {
+                    message = "Mükemmel! JavaScript OOP konusunda uzmansınız!";
+                } else if (percentage >= 60) {
+                    message = "İyi iş! JavaScript OOP konusunda bilginiz oldukça iyi.";
+                } else if (percentage >= 40) {
+                    message = "Orta seviye. JavaScript OOP konusunda daha fazla çalışmalısınız.";
+                } else {
+                    message = "JavaScript OOP konusunda temel bilgileri tekrar gözden geçirmelisiniz.";
+                }
+
+                this.resultMessage.textContent = message;
+
+                // Sonuç detaylarını göster
+                this.resultDetails.innerHTML = '';
+                this.quiz.questions.forEach((question, index) => {
+                    const resultItem = document.createElement('div');
+                    resultItem.className = 'result-item';
+
+                    const isCorrect = question.checkAnswer();
+                    const answerClass = isCorrect ? 'correct-answer' : 'wrong-answer';
+                    const answerStatus = isCorrect ? 'Doğru' : 'Yanlış';
+
+                    resultItem.innerHTML = `
+                        <p><strong>Soru ${index + 1}:</strong> ${question.text}</p>
+                        <p><strong>Verdiğiniz Cevap:</strong> <span class="${answerClass}">${question.options[question.userAnswer] || 'Cevap verilmedi'}</span></p>
+                        <p><strong>Doğru Cevap:</strong> ${question.options[question.correctAnswer]}</p>
+                        <p><strong>Durum:</strong> <span class="${answerClass}">${answerStatus}</span></p>
+                    `;
+
+                    this.resultDetails.appendChild(resultItem);
+                });
+            }
+
+            // Quiz'i yeniden başlatır
+            restartQuiz() {
+                this.showScreen(this.startScreen);
+            }
+
+            // Ekranı değiştirir
+            showScreen(screen) {
+                this.startScreen.classList.add('hidden');
+                this.quizScreen.classList.add('hidden');
+                this.resultScreen.classList.add('hidden');
+
+                screen.classList.remove('hidden');
+            }
+        }
+
+        // Uygulamayı başlat
+        document.addEventListener('DOMContentLoaded', () => {
+            new QuizUI();
+        });
+    </script>
+</body>
+
+</html>
